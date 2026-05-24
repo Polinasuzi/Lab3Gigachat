@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Суздалева Полина - Резюме</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <style>
+        /* --- CSS Стили --- */
+        :root {
+            --primary-color: #2C3E50; /* Темно-синий */
+            --secondary-color: #3498DB; /* Голубой */
+            --bg-color: #F8F9FA; /* Светло-серый фон */
+            --text-color: #333;
+            --border-radius: 12px;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Анимация появления секций */
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Шапка и Навигация */
+        header {
+            background-color: white;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-contact {
+            background-color: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-download:hover { background-color: #1A252F; }
+        .btn-contact:hover { background-color: var(--secondary-color); color: white; border-color: var(--secondary-color); }
+
+        /* Секции контента */
+        section {
+            padding: 4rem 1rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+        }
+
+        /* Таблицы для Опыта и Образования */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+             padding-right: 1rem;
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+             padding-top/bottom/left/right
+         }
+         th, td {
+             padding-right: 1rem; /* Отступ справа для выравнивания текста */
+         }
+         th { font-weight: bold; color: var(--primary-color); }
+         td { color: var(--text-color); word-wrap: break-word; }
+         
+         /* Навыки */
+         .skills-list li {
+             display: inline-block;
+             background-color: #E9ECEF;
+             border-radius: 9999px; /* Круглые теги */
+             padding: 0.4rem 1rem;
+             margin-right: 0.5rem;
+             margin-bottom: 0.5rem;
+             font-size: 0.9rem;
+         }
+         
+         /* Форма */
+         form {
+             display: grid;
+             gap: 1rem;
+         }
+         input, textarea {
+             width: calc(100% - 22px); /* Учитываем padding */
+             padding: 12px;
+             border-radius: var(--border-radius);
+             border: 1px solid #CED4DA;
+             font-size: 1rem;
+         }
+         textarea { resize: vertical; min-height: 120px; }
+         button[type="submit"] {
+             background-color: var(--secondary-color);
+             color: white !important;
+             border-radius: var(--border-radius);
+         }
+         button[type="submit"]:hover { background-color: #2980B9; }
+         
+         /* Валидация */
+         .error { color:#e74c3c; font-size:.875em; margin-top:-15px; margin-bottom:.75em; display:none; }
+         input.error, textarea.error { border-color:#e74c3c; box-shadow:none; }
+         
+         /* Адаптивность */
+         @media (max-width: 768px) {
+              .hero h1 { font-size: 2rem; }
+              .hero h2 { font-size: 1.2rem; }
+              .btn { width: calc(50% - 1rem); margin-bottom:.5rem; } /* Две кнопки в ряд на мобилке */
+              form button[type="submit"] { width: calc(50% - .5rem); margin-left:.5rem; } 
+          }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+      <div class="container">
+          <h1>Суздалева Полина</h1>
+      </div>
+    </header>
+
+    <!-- Главный блок (Hero Section) -->
+    <section class="hero section">
+      <div class="container">
+          <h2>Frontend Developer / Web Designer</h2>
+          <p>Креативный разработчик с опытом создания адаптивных и интуитивно понятных веб-интерфейсов. Увлечена современными технологиями и чистым кодом.</p>
+          <a href="#" class="btn btn-download">Скачать резюме (PDF)</a>
+          <a href="#contact" class="btn btn-contact">Связаться со мной</a>
+      </div>
+    </section>
+
+    <!-- Опыт работы -->
+    <section id="experience" class="section">
+      <div class="container">
+          <h2>Опыт работы</h2>
+          <div class="content-grid">
+              <div class="card">
+                  <h3>Веб-разработчик</h3>
+                  <p><strong>ООО "ТехноСофт", Москва</strong> | Январь 2022 – Настоящее время</p>
+                  <ul>
+                      <li>Разработка SPA-приложений на React/Vue.</li>
+                      <li>Оптимизация производительности сайтов (Lighthouse >95).</li>
+                      <li>Взаимодействие с дизайнерами и backend-разработчиками.</li>
+                  </ul>
+              </div>
+              <div class="card">
+                  <h3>Младший верстальщик</h3>
+                  <p><strong>Студия "WebArt", Санкт-Петербург</strong> | Июнь 2020 – Декабрь 2021</p>
+                  <ul>
+                      <li>Верстка макетов из Figma с использованием HTML5/CSS3.</li>
+                      <li>Адаптация сайтов под мобильные устройства.</li>
+                      <li>Кроссбраузерное тестирование.</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Образование -->
+    <section id="education" class="section">
+      <div class="container">
+          <h2>Образование</h2>
+          <div class="content-grid">
+              <div class="card">
+                  <h3>Высшее образование</h3>
+                  <p><strong>МГУ им. Ломоносова</strong></p>
+                  <p><em>Факультет ВМК (Вычислительная математика и кибернетика)</em></p>
+                  <p>Специализация "Прикладная информатика" | Сентябрь 2016 – Июнь 2020</p>
+              </div>
+              <div class="card">
+                  <h3>Курсы повышения квалификации</h3>
+                  <p><strong>Яндекс.Практикум / Hexlet.io</strong></p>
+                  <p>Профессия "Frontend-разработчик" | Октябрь 2021 – Март 2022</p>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Навыки -->
+    <section id="skills" class="section">
+      <div class="container">
+          <h2>Навыки</h2>
+          <div class="content-grid">
+              <!-- Технические навыки -->
+              <div class="card">
+                  <h3>Технические навыки (Hard Skills)</h3>
+                  <ul class="skills-list">
+                      <li>HTML5 / CSS3 (Flexbox, Grid)</li>
+                      <li>JavaScript (ES6+) / TypeScript</li>
+                      <li>React / Vue.js</li>
+                      <li>Git / GitHub</li>
+                      <li>Webpack / Vite</li>
+                  </ul>
+              </div>
+              <!-- Мягкие навыки -->
+              <div class="card">
+                  <h3>Мягкие навыки (Soft Skills)</h3>
+                  <ul class="skills-list">
+                      <li>Работа в команде (Agile, Scrum)</li>
+                      <li>Решение проблем и аналитика</li>
+                      <li>Коммуникабельность</li>
+                      <li>Тайм-менеджмент</li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Контактная форма -->
+    <section id="contact" class="section">
+      <div class="container">
+          <h2>Связаться со мной</h2>
+          <form id="contactForm" novalidate autocomplete="off">
+              <input type="text" id="name" name="name" placeholder="Ваше имя" required autocomplete="off">
+              <span class="error" id="errorName">Пожалуйста, введите ваше имя.</span>
+              
+              <input type="email" id="email" name="email" placeholder="Ваш email" required autocomplete="off">
+              <span class="error" id="errorEmail">Пожалуйста, введите корректный email.</span>
+              
+              <textarea id="message" name="message" placeholder="Ваше сообщение..." required></textarea>
+              <span class="error" id="errorMessage">Пожалуйста, введите сообщение.</span><br><br>
+              
+              <button type="submit">Отправить сообщение</button><br><br>
+              <small id="statusMessage"></small> <!-- Статус отправки -->
+          </form>
+      </div>
+    </section>
+    
+    <!-- Подвал -->
+    <footer style="
+          background-color:#fff; 
+          text-align:center; 
+          padding:.75rem; 
+          margin-top:.75rem; 
+          border-radius:.5rem; 
+          box-shadow:-4px -4px 8px rgba(0,0,0,.04), 
+                     inset -4px -4px 8px rgba(0,0,0,.04);
+      ">© <?php echo date("Y"); ?> Суздалева Полина | Резюме создано с помощью GigaChat.
+   </footer>
+
+
+    <!-- JavaScript -->
+    <script src="/script.js"></script> <!-- Если файл отдельный -->
+    
+    <!-- Или встроенный скрипт для простоты GitHub Pages -->
+    <script type="text/javascript">
+      // --- JS Скрипт ---
+      // Анимация при прокрутке (Intersection Observer)
+      const sections = document.querySelectorAll('.section');
+      const observerOptions = { threshold: [0.1] };
+      
+      const handleIntersection = (entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+              } else if (!entry.target.classList.contains('visible')) {
+                  entry.target.classList.remove('visible');
+              }
+          });
+      };
+      
+      const observer = new IntersectionObserver(handleIntersection, observerOptions);
+      sections.forEach(section => observer.observe(section));
+
+
+      // Валидация формы и отправка (имитация)
+      const form = document.getElementById('contactForm');
+      const statusMessage = document.getElementById('statusMessage');
+      
+      form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Сброс ошибок и стилей
+          document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+          document.querySelectorAll('input, textarea').forEach(el => el.classList.remove('error'));
+          
+          let isValid = true;
+          
+          // Валидация имени
+          const name = document.getElementById('name').value.trim();
+          if (name === '') {
+              document.getElementById('errorName').style.display = 'block';
+              document.getElementById('name').classList.add('error');
+              isValid = false;
+          }
+          
+          // Валидация email (простой regex)
+          const email = document.getElementById('email').value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+              document.getElementById('errorEmail').style.display = 'block';
+              document.getElementById('email').classList.add('error');
+              isValid = false;
+          }
+          
+          // Валидация сообщения
+          const message = document.getElementById('message').value.trim();
+          if (message === '') {
+              document.getElementById('errorMessage').style.display = 'block';
+              document.getElementById('message').classList.add('error');
+              isValid = false;
+          }
+          
+          // Если всё валидно - имитация отправки на почту или сервер (здесь просто алерт)
+          if (isValid) {
+              statusMessage.style.color = "#2ecc71";
+              statusMessage.textContent = "Отправка...";
+              
+              setTimeout(() => {
+                  statusMessage.textContent = "Сообщение успешно отправлено!";
+                  form.reset(); // Очистка формы после отправки
+                  
+                  // Сброс статуса через время
+                  setTimeout(() => statusMessage.textContent = "", 4000);
+                  
+                  // Удаление класса visible для повторной анимации при повторном открытии страницы пользователем вручную не требуется,
+                  // но если нужно - можно добавить observer.disconnect() и observer.observe()
+                  
+              }, 1500); // Задержка для имитации загрузки сервера
+
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                // --- Конец встроенного скрипта ---
+                // Если вы используете отдельный файл script.js, вставьте код ниже в него.
+                /*
+                const form = document.getElementById('contactForm');
+                const statusMessage = document.getElementById('statusMessage');
+                ... весь код валидации выше ...
+                */
+                /*
+                // Анимация секций в отдельном файле:
+                const sections = document.querySelectorAll('.section');
+                const observerOptions = { threshold : [0.1] };
+                ... весь код наблюдателя выше ...
+                */
+                 });
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
+                 ```
